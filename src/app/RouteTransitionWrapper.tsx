@@ -12,6 +12,7 @@ const RouteTransitionWrapper: ReactFC<IRouteTransitionWrapper> = ({ children }) 
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowContent(true);
   }, [pathname]);
 

@@ -12,6 +12,7 @@ const Menu = () => {
   const pathname = usePathname();
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTrigger(false);
   }, [pathname]);
 
