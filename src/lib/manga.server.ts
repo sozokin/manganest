@@ -54,13 +54,10 @@ export async function getManga(params: IGetMangaParams): Promise<IGetMangaRespon
 }
 
 /**
- * This TypeScript function fetches manga statistics using the MangaDex API based on the provided manga
- * ID.
- * @param {string} id - The `id` parameter in the `getMangaStats` function is a string that represents
- * the unique identifier of a manga. This identifier is used to fetch statistics related to that
- * specific manga from the MangaDex API.
- * @returns The function `getMangaStats` is returning a Promise that resolves to an object of type
- * `IGetMangaStatsResponse`.
+ * Fetches aggregate statistics for a manga by ID.
+ * @param {string} id - MangaDex manga ID to query.
+ * @returns A Promise resolving to the MangaDex stats payload.
+ * @throws If the base API URL is missing or the request fails.
  */
 export async function getMangaStats(id: string): Promise<IGetMangaStatsResponse> {
   if (!process.env.MANGADEX_BASE_API_URL) {

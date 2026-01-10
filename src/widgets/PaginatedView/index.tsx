@@ -25,7 +25,10 @@ const PagiantedView: ReactFC<IPagiantedView> = ({
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  useEffect(() => setCurrentPage(1), [resetPageKey]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurrentPage(1);
+  }, [resetPageKey]);
 
   return (
     <>
