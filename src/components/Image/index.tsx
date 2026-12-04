@@ -22,11 +22,11 @@ const Image: ReactFC<IImage> = ({
   const [imgSrc, setImgSrc] = useState(src);
   const hasClick = useMemo(() => typeof onClick === 'function', [onClick]);
 
-  // Remote images (MangaDex covers/pages) are already resized at the source, so
-  // skip Vercel Image Optimization for them to stay within the Hobby plan's
-  // transformation quota. Pass `unoptimized={false}` to opt back in.
-  const isRemote = typeof imgSrc === 'string' && /^https?:\/\//.test(imgSrc);
-  const skipOptimization = unoptimized ?? isRemote;
+  // URL sources (MangaDex covers via /api/cover, chapter pages) are already resized at
+  // the source, so skip Vercel Image Optimization for them to stay within the Hobby
+  // plan's transformation quota. Static imports (local assets) are still optimized.
+  // Pass `unoptimized={false}` to opt back in.
+  const skipOptimization = unoptimized ?? typeof imgSrc === 'string';
 
   return hasClick ? (
     <motion.div
