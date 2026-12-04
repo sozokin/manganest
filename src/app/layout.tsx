@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${bebasNeue.variable} ${inknutAntiqua.variable} ${poppins.variable} antialiased`}
+        className={`${bebasNeue.variable} ${inknutAntiqua.variable} ${poppins.variable} flex min-h-dvh flex-col antialiased`}
       >
         <LoaderProvider>
           <Header />

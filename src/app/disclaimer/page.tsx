@@ -46,19 +46,10 @@ const Disclaimer = () => {
         </p>
       </div>
 
-      <h2 className="mb-2 text-2xl">Analytics and Future Features</h2>
+      <h2 className="mb-2 text-2xl">Privacy and User Content</h2>
       <p className="mb-10 font-body">
-        Manganest is free to use and does not collect any personal information from visitors. We may
-        use standard web analytics to track anonymous usage patterns (page views, interface usage,
-        etc.) purely to improve the site&apos;s functionality. These analytics data are aggregated
-        and do not personally identify users. The site does not allow users to upload or post manga
-        or any other content at any time. In the future we may introduce optional features such as
-        user accounts for wishlists or following series, but these will still rely on
-        MangaDex&apos;s API for content and will never permit user uploads. We may also add
-        non-intrusive advertisements or other monetization (e.g. affiliate links) to help cover
-        development and maintenance costs. Any ads will be clearly labeled as third-party content,
-        and Manganest (the developer) has no control over advertised material nor any endorsement of
-        it.
+        Manganest is free to use and does not collect personal information from visitors. There are
+        no user accounts, and users cannot upload or post manga or any other content on the site.
       </p>
 
       <h2 className="mb-2 text-2xl">Warranty & Responsibility</h2>
@@ -104,14 +95,7 @@ const Disclaimer = () => {
         acceptance of those changes.
       </p>
 
-      <p className="font-body"> Last updated: May 2025.</p>
-
-      <p className="font-body">
-        <span className="font-medium">Sources:</span> Information above is informed by
-        MangaDex&apos;s known practices and standard legal guidelines for user-generated-content
-        platforms. This disclaimer synthesizes relevant policies and examples to clarify that
-        Manganest is independent, non-commercial, and not responsible for manga content it displays.
-      </p>
+      <p className="font-body">Last updated: December 2026.</p>
     </LayoutWrapper>
   );
 };
