@@ -4,7 +4,7 @@ import Image from '@/components/Image';
 import Motion from '@/components/motion';
 import { CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 
-import { cn } from '@/lib/utils';
+import { cn, getCoverUrl } from '@/lib/utils';
 
 import { IMangaCard } from '../MangaCard.types';
 
@@ -29,7 +29,7 @@ const Compact = React.forwardRef<HTMLDivElement, IMangaCard>(
         onClick={onClick}
       >
         <Image
-          src={`https://uploads.mangadex.org/covers/${id}/${coverArtFileName}.256.jpg`}
+          src={getCoverUrl(id, coverArtFileName, 256)}
           alt={title ?? 'No Title'}
           width={60}
           height={80}

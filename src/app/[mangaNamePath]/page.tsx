@@ -12,6 +12,7 @@ import ChapterListingFallback from './ChapterListingFallback';
 
 import { getManga, getMangaFeed, getMangaStats } from '@/lib/manga.server';
 import { getFirstChapter, getMangaDetails } from '@/lib/manga';
+import { getCoverUrl } from '@/lib/utils';
 
 import { IMangaDetails } from './MangaDetails.types';
 import Link from 'next/link';
@@ -63,7 +64,7 @@ const MangaDetails: ReactFC<IMangaDetails> = async ({ params, searchParams }) =>
       <div className="flex">
         <Image
           priority
-          src={`https://uploads.mangadex.org/covers/${mangaId}/${coverArt?.attributes?.fileName}.512.jpg`}
+          src={getCoverUrl(mangaId, coverArt?.attributes?.fileName, 512)}
           width="247"
           height="351"
           alt={!title ? 'N/A' : title}

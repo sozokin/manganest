@@ -10,7 +10,7 @@ import Motion from '@/components/motion';
 
 import { ITrendingMangaDetails } from './TrendingManga.types';
 
-import { cn, scrollToElement } from '@/lib/utils';
+import { cn, getCoverUrl, scrollToElement } from '@/lib/utils';
 import useResponsive from '@/hooks/useResponsive';
 import { getMangaDetails } from '@/lib/manga';
 
@@ -62,7 +62,7 @@ const TrendingManga: ReactFC<ITrendingMangaDetails> = ({ data }) => {
             <div className="flex items-center md:w-[35%] xl:w-[30%]">
               <Image
                 priority
-                src={`https://uploads.mangadex.org/covers/${entry.id}/${coverArt?.attributes?.fileName}.512.jpg`}
+                src={getCoverUrl(entry.id, coverArt?.attributes?.fileName, 512)}
                 width="247"
                 height="351"
                 alt={title ?? 'N/A'}

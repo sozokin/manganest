@@ -71,3 +71,13 @@ export const scrollToElement = (el: Element) => {
   const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
   window.scrollTo({ top: y, behavior: 'smooth' });
 };
+
+/**
+ * URL for a MangaDex cover, served through our own `/api/cover` proxy because
+ * MangaDex blocks covers hotlinked from other sites.
+ */
+export const getCoverUrl = (
+  mangaId: string,
+  fileName: string | null | undefined,
+  size: 256 | 512,
+) => `/api/cover/${mangaId}/${fileName}.${size}.jpg`;
