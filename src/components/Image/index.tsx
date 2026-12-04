@@ -15,11 +15,18 @@ const Image: ReactFC<IImage> = ({
   width,
   onClick,
   className,
-  unoptimized = false,
+  unoptimized,
   fallbackSrc = null,
+  ...rest
 }) => {
   const [imgSrc, setImgSrc] = useState(src);
   const hasClick = useMemo(() => typeof onClick === 'function', [onClick]);
+
+  // Remote images (MangaDex covers/pages) are already resized at the source, so
+  // skip Vercel Image Optimization for them to stay within the Hobby plan's
+  // transformation quota. Pass `unoptimized={false}` to opt back in.
+  const isRemote = typeof imgSrc === 'string' && /^https?:\/\//.test(imgSrc);
+  const skipOptimization = unoptimized ?? isRemote;
 
   return hasClick ? (
     <motion.div
@@ -33,9 +40,10 @@ const Image: ReactFC<IImage> = ({
         width={width}
         height={height}
         onClick={onClick}
-        unoptimized={unoptimized}
+        unoptimized={skipOptimization}
         className={className}
         onError={() => setImgSrc(fallbackSrc ?? FallbackImg)}
+        {...rest}
       />
     </motion.div>
   ) : (
@@ -44,9 +52,10 @@ const Image: ReactFC<IImage> = ({
       alt={alt}
       width={width}
       height={height}
-      unoptimized={unoptimized}
+      unoptimized={skipOptimization}
       className={className}
       onError={() => setImgSrc(fallbackSrc ?? FallbackImg)}
+      {...rest}
     />
   );
 };

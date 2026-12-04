@@ -19,7 +19,7 @@ import { notFound } from 'next/navigation';
 
 /**
  * The function `getManga` fetches manga data from an API based on the provided parameters.
- * @param {IGetMangaParams} params - The `params` object in the `getManga` function likely contains
+ * @param {IGetMangaParams} params - The `params` object in the `getManga` function contains
  * information needed to fetch manga data, such as the manga ID or any specific query parameters. The
  * exact structure of the `params` object would depend on the implementation of the
  * `createMangaQueryParams` function and the requirements

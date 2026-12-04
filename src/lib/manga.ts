@@ -8,6 +8,7 @@ import type {
   IGetMangaFeedParams,
   IGetMangaParams,
   IManga,
+  IMangaFeed,
 } from '@/types/manga.types';
 import { findInFeed, getMangaFeed, getValidChRef } from './manga.server';
 import { IChangeChapter } from '@/app/[mangaNamePath]/[chapter]/MangaReader.types';
@@ -81,7 +82,7 @@ export const findNearestChapter = async ({
   mangaId,
   targetChapter,
   offsetMultiplier = 0,
-}: IFindNearestChapter) => {
+}: IFindNearestChapter): Promise<IMangaFeed | null> => {
   const { data: chapters } = await getMangaFeed({
     id: mangaId,
     limit: 50,
@@ -90,15 +91,17 @@ export const findNearestChapter = async ({
     order: { chapter: 'asc' },
   });
 
+  // Base case: feed exhausted, nothing ahead of target exists
+  if (chapters.length === 0) return null;
+
   const chaptersAhead = chapters.filter(
     chapter => Number(chapter.attributes.chapter) > targetChapter,
   );
 
-  if (chaptersAhead.length === 0) {
-    findNearestChapter({ mangaId, targetChapter, offsetMultiplier: offsetMultiplier + 1 });
-  }
+  if (chaptersAhead.length > 0) return chaptersAhead[0];
 
-  return chaptersAhead[0];
+  // Nothing ahead on this page yet — walk forward
+  return findNearestChapter({ mangaId, targetChapter, offsetMultiplier: offsetMultiplier + 1 });
 };
 
 export const changeChapter = async ({
